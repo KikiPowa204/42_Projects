@@ -6,11 +6,12 @@
 /*   By: knajmech <knajmech@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/11 07:49:15 by knajmech          #+#    #+#             */
-/*   Updated: 2026/02/27 08:24:02 by knajmech         ###   ########.fr       */
+/*   Updated: 2026/03/30 15:33:42 by knajmech         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
+#include "printf/libft/libft.h"
 
 void	execute_task(t_info *manager, char **elements, int index)
 {
@@ -28,6 +29,7 @@ void	execute_task(t_info *manager, char **elements, int index)
 	close(manager->mario_tubes[1]);
 	if (manager->outfile)
 		close(manager->outfile);
+	ft_putstr_fd(*manager->cmd, 2);
 	execve(manager->pathwcmd, manager->cmd, manager->env);
 	exterminatus(manager, "execve");
 }
@@ -70,7 +72,6 @@ void	pathfinder(t_info *manager, char **path_parts, char **elements, int j)
 			execute_task(manager, elements, j);
 		free(path_to_check);
 	}
-	ft_putstr_fd(manager->cmd[0], 2);
 	ft_putendl_fd(": command not found", 2);
 	clean_up(manager);
 }
